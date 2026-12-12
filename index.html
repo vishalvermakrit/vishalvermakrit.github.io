@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5f0">
+<meta name="description" content="The writing journal of Vishal Verma Krit — poetry, stories, reflections and notes from a curious mind.">
+<title>Vishal Verma Krit — Words, quietly.</title>
+<style>
+:root{--paper:#f7f5f0;--ink:#252722;--muted:#77796f;--line:#deded5;--accent:#8b5e46;--soft:#ece9e1;--serif:Georgia,'Times New Roman',serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:var(--serif);font-size:20px;letter-spacing:.02em}.brand small{display:block;font:10px var(--sans);letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:-3px}
+nav{display:flex;gap:30px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55584f}nav a:hover,.text-link:hover{color:var(--accent)}
+.menu{display:none;border:0;background:none;font-size:24px}
+.hero{padding:104px 0 90px;display:grid;grid-template-columns:1.3fr .7fr;gap:80px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}.hero h1{font:clamp(54px,7vw,92px)/.98 var(--serif);font-weight:400;letter-spacing:-.055em;margin:22px 0 25px;max-width:720px}.hero h1 em{font-weight:400;color:var(--accent)}.hero p{font:18px/1.8 var(--serif);color:#66685f;max-width:540px;margin:0 0 30px}.button{display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border:1px solid var(--ink);font-size:11px;text-transform:uppercase;letter-spacing:.14em;transition:.2s}.button:hover{background:var(--ink);color:var(--paper)}.hero-note{border-left:1px solid var(--line);padding:22px 0 22px 28px;color:var(--muted);font:italic 19px/1.7 var(--serif)}.hero-note strong{display:block;font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:18px}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.section{padding:76px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:32px}.section h2{font:42px/1.1 var(--serif);font-weight:400;letter-spacing:-.035em;margin:10px 0 0}.text-link{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:5px}
+.feature{display:grid;grid-template-columns:1.05fr .95fr;min-height:390px;background:var(--soft)}.feature-art{background:#d9d5ca;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;min-height:330px}.feature-art:before,.feature-art:after{content:"";position:absolute;border:1px solid rgba(80,76,65,.25);border-radius:50%;width:310px;height:310px}.feature-art:after{width:230px;height:230px}.art-word{font:italic 76px var(--serif);color:#766e60;z-index:1;letter-spacing:-.06em}.feature-copy{padding:55px;display:flex;flex-direction:column;justify-content:center}.meta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}.feature-copy h3{font:42px/1.12 var(--serif);font-weight:400;letter-spacing:-.035em;margin:18px 0}.feature-copy p{color:#696b62;font:16px/1.8 var(--serif);margin:0 0 25px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}.filter{border:1px solid var(--line);background:transparent;padding:9px 14px;font:10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#66685f;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.post{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;min-height:245px}.post h3{font:29px/1.15 var(--serif);font-weight:400;letter-spacing:-.025em;margin:14px 0 10px}.post p{font:15px/1.7 var(--serif);color:#73756c;margin:0 0 18px}.post .read{margin-top:auto;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.empty{color:var(--muted);font:16px var(--serif);padding:20px 0}
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:90px;align-items:start;background:#eeece5;padding:64px}.about-mark{font:italic 76px var(--serif);color:var(--accent);line-height:1}.about h2{font:42px var(--serif);font-weight:400;margin:0 0 18px}.about p{font:17px/1.85 var(--serif);color:#696b62;margin:0 0 14px;max-width:650px}
+.quote{padding:85px 0;text-align:center}.quote blockquote{font:clamp(27px,4vw,42px)/1.35 var(--serif);max-width:800px;margin:0 auto 18px;color:#55584f}.quote span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:.08em}.footer-name{font-family:var(--serif);font-size:18px;color:var(--ink);letter-spacing:0}
+dialog{border:0;padding:0;width:min(680px,calc(100% - 30px));background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #0003}dialog::backdrop{background:#25272299}.modal{padding:42px}.modal .close{float:right;border:0;background:none;font-size:25px;cursor:pointer}.modal h2{font:42px var(--serif);font-weight:400;margin:12px 0}.modal p{font:17px/1.85 var(--serif);color:#66685f;white-space:pre-line}
+@media(max-width:760px){.wrap{width:min(100% - 34px,600px)}header{height:70px}nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:22px 25px;border-bottom:1px solid var(--line);flex-direction:column;gap:18px;z-index:4}.menu{display:block}.hero{padding:70px 0 60px;grid-template-columns:1fr;gap:35px}.hero-note{max-width:390px}.section{padding:58px 0}.section-head{align-items:start;gap:20px;flex-direction:column}.feature{grid-template-columns:1fr}.feature-art{min-height:230px}.feature-copy{padding:30px}.feature-copy h3{font-size:35px}.posts{grid-template-columns:1fr;gap:24px}.post{min-height:0;padding-bottom:8px}.about{grid-template-columns:1fr;gap:28px;padding:34px 25px}.about h2{font-size:36px}.quote{padding:60px 0}footer{flex-direction:column}.modal{padding:28px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#home">Vishal Verma Krit<small>A journal of words & wonder</small></a>
+  <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">☰</button>
+  <nav>
+    <a href="#writing">Writing</a><a href="#about">About</a><a href="#notes">A note</a>
+  </nav>
+</header>
+<main id="home">
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">Writer · Poet · Observer</div>
+      <h1>Some thoughts<br>deserve to <em>stay.</em></h1>
+      <p>A quiet corner for stories, poetry and little observations about the beautiful, complicated business of being human.</p>
+      <a class="button" href="#writing">Explore the writing <span>↗</span></a>
+    </div>
+    <aside class="hero-note">“Between what we feel and what we say, there is a whole world waiting to be written.”<strong>— A thought from the desk</strong></aside>
+  </section>
+  <hr class="rule">
+  <section class="section wrap">
+    <div class="section-head"><div><div class="eyebrow">The latest from the desk</div><h2>Featured writing</h2></div><a class="text-link" href="#writing">All writing ↗</a></div>
+    <article class="feature">
+      <div class="feature-art"><div class="art-word">क़िस्से</div></div>
+      <div class="feature-copy">
+        <div class="meta">Reflection · 4 min read</div>
+        <h3>The stories we carry</h3>
+        <p>Every person is a small library of unfinished conversations, familiar streets and moments that refuse to fade. Sometimes, writing is simply a way of giving them a place to live.</p>
+        <a class="text-link" href="#writing">Discover the journal ↗</a>
+      </div>
+    </article>
+  </section>
+  <hr class="rule">
+  <section class="section wrap" id="writing">
+    <div class="section-head"><div><div class="eyebrow">Poetry, fiction & everything between</div><h2>From the notebook</h2></div></div>
+    <div class="filters" role="group" aria-label="Filter writing">
+      <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="poetry">Poetry</button><button class="filter" data-filter="fiction">Fiction</button><button class="filter" data-filter="reflection">Reflections</button>
+    </div>
+    <div class="posts" id="posts">
+      <article class="post" data-category="poetry"><div class="meta">Poetry · Hindi / Urdu</div><h3>Khamoshiyon ka shehar</h3><p>Some silences are not empty. They are full of all the things the heart could not bring itself to say.</p><a class="read" href="#" data-title="Khamoshiyon ka shehar" data-body="Some silences are not empty. They are full of all the things the heart could not bring itself to say.\\n\\nThis is a space reserved for your original poem. Replace this sample with your own words.">Read note ↗</a></article>
+      <article class="post" data-category="fiction"><div class="meta">Fiction · Short story</div><h3>Ek chai, do kahaniyan</h3><p>A familiar cup of tea, an unfamiliar evening, and two people with more in common than they know.</p><a class="read" href="#" data-title="Ek chai, do kahaniyan" data-body="A familiar cup of tea, an unfamiliar evening, and two people with more in common than they know.\\n\\nThis is a sample story introduction. Add your own story here.">Read story ↗</a></article>
+      <article class="post" data-category="reflection"><div class="meta">Reflection · Life</div><h3>On beginning again</h3><p>Perhaps a new beginning is not a grand announcement. Perhaps it is just showing up, one ordinary day at a time.</p><a class="read" href="#" data-title="On beginning again" data-body="Perhaps a new beginning is not a grand announcement. Perhaps it is just showing up, one ordinary day at a time.\\n\\nThis is a sample reflection. Replace it with a personal essay or journal entry.">Read note ↗</a></article>
+    </div>
+    <p class="empty" id="empty" hidden>No writing in this category yet.</p>
+  </section>
+  <section class="wrap" id="about">
+    <div class="about">
+      <div><div class="eyebrow">A little about the writer</div><div class="about-mark">क़लम</div></div>
+      <div><h2>Hello, I’m Vishal.</h2><p>I write as <em>Krit</em> — collecting fragments of everyday life and turning them into poems, stories and reflections. This space is my open notebook: a home for words, experiments and ideas still finding their shape.</p><p>Stay a little. Read something. Take a thought with you.</p></div>
+    </div>
+  </section>
+  <section class="quote wrap" id="notes"><blockquote>“Not every feeling needs an answer. Some only need the right words.”</blockquote><span>A note to the reader</span></section>
+</main>
+<footer class="wrap"><div><div class="footer-name">Vishal Verma Krit</div><div>Words, quietly. © <span id="year"></span></div></div><div>Made with care · A personal writing journal</div></footer>
+<dialog id="reader"><div class="modal"><button class="close" aria-label="Close" onclick="document.getElementById('reader').close()">×</button><div class="eyebrow">From the notebook</div><h2 id="modal-title"></h2><p id="modal-body"></p></div></dialog>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const filters=[...document.querySelectorAll('.filter')], posts=[...document.querySelectorAll('.post')], empty=document.getElementById('empty');
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));btn.classList.add('active');let count=0;posts.forEach(p=>{const show=btn.dataset.filter==='all'||p.dataset.category===btn.dataset.filter;p.hidden=!show;if(show)count++});empty.hidden=count!==0}));
+document.querySelectorAll('.read').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();document.getElementById('modal-title').textContent=link.dataset.title;document.getElementById('modal-body').textContent=link.dataset.body.replaceAll('\\n','\n');document.getElementById('reader').showModal()}));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760)document.querySelector('nav').style.display='none'}));
+</script>
+</body></html>
