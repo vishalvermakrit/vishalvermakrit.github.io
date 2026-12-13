@@ -1,0 +1,47 @@
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: writings
+    label: Poems & Stories
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: Add a new writing
+    view:
+      fields: [title, category, language, date]
+      primary: title
+      sort: [date, title]
+      search: [title, excerpt, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category (Poetry, Fiction, Reflection)
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: string
+      - name: date
+        label: Publication date
+        type: date
+      - name: excerpt
+        label: Short introduction
+        type: text
+      - name: body
+        label: Full writing
+        type: rich-text
+        required: true
+
+settings:
+  content:
+    merge: true
