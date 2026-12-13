@@ -72,7 +72,7 @@ dialog{border:0;padding:0;width:min(680px,calc(100% - 30px));background:var(--pa
   <section class="wrap" id="about">
     <div class="about">
       <div><div class="eyebrow">A little about the writer</div><div class="about-mark">क़लम</div></div>
-      <div><h2>Hello, I’m Vishal.</h2><p>I write as <em>Krit</em> — collecting fragments of everyday life and turning them into poems, stories and reflections. This space is my open notebook: a home for words, experiments and ideas still finding their shape.</p><p>Stay a little. Read something. Take a thought with you.</p></div>
+      <div><h2>नमस्ते, मैं विशाल हूँ।</h2><p>मैं विशाल वर्मा हूँ — लेखन की दुनिया में <em>Krit</em> के नाम से जाना जाता हूँ। मूल रूप से बनारस से हूँ, लेकिन ज़िंदगी के कई खूबसूरत अनुभव वाराणसी, प्रयागराज और मिर्ज़ापुर के उस अनोखे त्रिकोण में जिए हैं, जिसने मेरे विचारों और लेखन को आकार दिया।</p><p>मैं लेखक और कवि हूँ। मेरी रचनाएँ अब तक छह Anthologies में प्रकाशित हो चुकी हैं। मेरे लिए लिखना अपने अनुभवों, विचारों और उन एहसासों को शब्द देना है जिन्हें अक्सर हम अपने भीतर समेटे रखते हैं।</p><p>यह जगह मेरी कविताओं, कहानियों, विचारों और जीवन से जुड़ी छोटी-बड़ी अनुभूतियों की एक खुली डायरी है। आपका स्वागत है।</p></div>
     </div>
   </section>
   <section class="quote wrap" id="notes"><blockquote>“Not every feeling needs an answer. Some only need the right words.”</blockquote><span>A note to the reader</span></section>
@@ -81,9 +81,16 @@ dialog{border:0;padding:0;width:min(680px,calc(100% - 30px));background:var(--pa
 <dialog id="reader"><div class="modal"><button class="close" aria-label="Close" onclick="document.getElementById('reader').close()">×</button><div class="eyebrow">From the notebook</div><h2 id="modal-title"></h2><p id="modal-body"></p></div></dialog>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const filters=[...document.querySelectorAll('.filter')], posts=[...document.querySelectorAll('.post')], empty=document.getElementById('empty');
-filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));btn.classList.add('active');let count=0;posts.forEach(p=>{const show=btn.dataset.filter==='all'||p.dataset.category===btn.dataset.filter;p.hidden=!show;if(show)count++});empty.hidden=count!==0}));
-document.querySelectorAll('.read').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();document.getElementById('modal-title').textContent=link.dataset.title;document.getElementById('modal-body').textContent=link.dataset.body.replaceAll('\\n','\n');document.getElementById('reader').showModal()}));
+const OWNER='vishalvermakrit', REPO='vishalvermakrit.github.io', BRANCH='main';
+const filters=[...document.querySelectorAll('.filter')], postsBox=document.getElementById('posts'), empty=document.getElementById('empty');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function parseFrontmatter(raw){const m=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!m)return {body:raw};const data={};m[1].split(/\r?\n/).forEach(line=>{const x=line.match(/^([\w-]+):\s*(.*)$/);if(x)data[x[1]]=x[2].replace(/^['"]|['"]$/g,'');});data.body=m[2];return data;}
+function categoryKey(v){v=String(v||'').toLowerCase();if(v.includes('poet'))return 'poetry';if(v.includes('fiction')||v.includes('story'))return 'fiction';return 'reflection';}
+function renderPost(post){const cat=categoryKey(post.category), title=post.title||'Untitled', excerpt=post.excerpt||String(post.body||'').replace(/[#*_`>]/g,'').slice(0,170), body=String(post.body||'');const article=document.createElement('article');article.className='post';article.dataset.category=cat;article.innerHTML=`<div class="meta">${esc(post.category||'Writing')} · ${esc(post.language||'')}</div><h3>${esc(title)}</h3><p>${esc(excerpt)}</p><a class="read" href="#">Read ${cat==='fiction'?'story':'writing'} ↗</a>`;article.querySelector('.read').addEventListener('click',e=>{e.preventDefault();document.getElementById('modal-title').textContent=title;document.getElementById('modal-body').textContent=body;document.getElementById('reader').showModal();});return article;}
+function applyFilter(selected='all'){filters.forEach(x=>x.classList.toggle('active',x.dataset.filter===selected));let count=0;[...postsBox.children].forEach(p=>{const show=selected==='all'||p.dataset.category===selected;p.hidden=!show;if(show)count++;});empty.hidden=count!==0;}
+filters.forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.filter)));
+async function loadCmsPosts(){try{const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/posts?ref=${BRANCH}`;const r=await fetch(url,{headers:{'Accept':'application/vnd.github+json'}});if(!r.ok)return;const files=await r.json();if(!Array.isArray(files))return;const md=files.filter(f=>f.type==='file'&&f.name.toLowerCase().endsWith('.md'));if(!md.length)return;const entries=await Promise.all(md.map(async f=>{const rr=await fetch(f.download_url);if(!rr.ok)return null;return parseFrontmatter(await rr.text());}));const valid=entries.filter(Boolean);if(!valid.length)return;postsBox.innerHTML='';valid.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(p=>postsBox.appendChild(renderPost(p)));applyFilter('all');}catch(e){console.info('CMS content is not available yet; showing the sample entries.',e);}}
+loadCmsPosts();
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760)document.querySelector('nav').style.display='none'}));
 </script>
 </body></html>
